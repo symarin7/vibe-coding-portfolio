@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Gallery — Demo</title>
+    <link rel="preconnect" href="https://picsum.photos" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <button class="icon-btn topbar__menu" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
+
+        <a class="brand" href="#" aria-label="홈으로">
+          <span class="brand__mark" aria-hidden="true">◯</span>
+          <span class="brand__text">pixabay</span>
+        </a>
+
+        <nav class="nav" aria-label="상단 메뉴">
+          <a class="nav__link is-active" href="#" data-category="all">Photos</a>
+          <a class="nav__link" href="#" data-category="illustrations">Illustrations</a>
+          <a class="nav__link" href="#" data-category="vectors">Vectors</a>
+          <a class="nav__link" href="#" data-category="videos">Videos</a>
+          <a class="nav__link" href="#" data-category="music">Music</a>
+          <a class="nav__link" href="#" data-category="sfx">Sound Effects</a>
+        </nav>
+
+        <div class="topbar__actions">
+          <a class="topbar__action" href="#">Explore</a>
+          <a class="topbar__action" href="#">Log in</a>
+          <a class="topbar__action" href="#">Join</a>
+          <button class="btn btn--primary" id="uploadBtn" type="button">Upload</button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="drawer" aria-hidden="true">
+        <div class="mobile-drawer__panel">
+          <div class="mobile-drawer__head">
+            <div class="mobile-drawer__title">Menu</div>
+            <button class="icon-btn" id="closeDrawerBtn" aria-label="메뉴 닫기">
+              <span class="xmark" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="mobile-drawer__section">
+            <div class="mobile-drawer__label">Categories</div>
+            <a class="mobile-drawer__link is-active" href="#" data-category="all">Photos</a>
+            <a class="mobile-drawer__link" href="#" data-category="illustrations">Illustrations</a>
+            <a class="mobile-drawer__link" href="#" data-category="vectors">Vectors</a>
+            <a class="mobile-drawer__link" href="#" data-category="videos">Videos</a>
+            <a class="mobile-drawer__link" href="#" data-category="music">Music</a>
+            <a class="mobile-drawer__link" href="#" data-category="sfx">Sound Effects</a>
+          </div>
+
+          <div class="mobile-drawer__section">
+            <div class="mobile-drawer__label">Account</div>
+            <a class="mobile-drawer__link" href="#">Explore</a>
+            <a class="mobile-drawer__link" href="#">Log in</a>
+            <a class="mobile-drawer__link" href="#">Join</a>
+            <button class="btn btn--primary btn--full" id="uploadBtnMobile" type="button">Upload</button>
+          </div>
+        </div>
+        <button class="mobile-drawer__backdrop" id="drawerBackdrop" aria-label="배경 닫기" type="button"></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="container hero__content">
+          <h1 class="hero__title">Stunning free images &amp; royalty free stock</h1>
+          <p class="hero__subtitle">Over 2.8 million+ high quality stock images, videos and music shared by our talented community.</p>
+
+          <form class="search" id="searchForm" role="search" aria-label="검색">
+            <div class="search__icon" aria-hidden="true"></div>
+            <input
+              class="search__input"
+              id="q"
+              name="q"
+              type="search"
+              placeholder="Search images, vectors, videos and music"
+              autocomplete="off"
+            />
+            <div class="search__divider" aria-hidden="true"></div>
+            <label class="sr-only" for="type">미디어 타입</label>
+            <select class="search__select" id="type" name="type" aria-label="미디어 타입">
+              <option value="images">Images</option>
+              <option value="vectors">Vectors</option>
+              <option value="illustrations">Illustrations</option>
+              <option value="videos">Videos</option>
+              <option value="music">Music</option>
+            </select>
+            <button class="search__btn" type="submit">Search</button>
+          </form>
+
+          <div class="hero__meta">
+            <div class="hero__tags" id="popularTags" aria-label="인기 검색어"></div>
+            <div class="hero__credit">Free image by <span id="creditName">debanjja</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery">
+        <div class="container gallery__head">
+          <div class="gallery__title">Popular images</div>
+          <div class="gallery__controls">
+            <button class="chip is-active" type="button" data-sort="popular">Popular</button>
+            <button class="chip" type="button" data-sort="latest">Latest</button>
+            <button class="chip" type="button" data-sort="random">Random</button>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="grid" id="grid" aria-live="polite" aria-busy="false"></div>
+          <div class="empty" id="emptyState" hidden>
+            <div class="empty__title">결과가 없어요</div>
+            <div class="empty__subtitle">다른 검색어를 입력하거나 태그를 눌러보세요.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
